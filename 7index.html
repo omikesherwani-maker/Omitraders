@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMI TRADERS - Official Catalog</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--bg-color:#FFFDD0;
+--text-color:#2D2D2D;
+--accent-color:#8B5E3C;
+}
+
+body {
+margin:0;
+font-family:'Montserrat',sans-serif;
+font-weight:700;
+background-color:var(--bg-color);
+color:var(--text-color);
+scroll-behavior:smooth;
+position:relative;
+overflow-x: hidden;
+}
+
+body::before {
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url('https://i.ibb.co/xqPXxxzC/Chat-GPT-Image-Mar-5-2026-06-12-53-PM.png');
+background-size:auto,cover;
+background-attachment:fixed;
+opacity:0.12;
+z-index:-1;
+}
+
+/* SIDE MENU STYLING */
+.menu-icon {
+  font-size: 18;
+  cursor: pointer;
+  position: fixed;
+  top : 15px;
+  right: 15px;
+  z-index: 1001;
+  background: var(--accent-color);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: none; 
+}
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  right: 0;
+  background-color: #5D4037;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 15px 32px;
+  text-decoration: none;
+  font-size: 18px;
+  color: #FFFDD0;
+  display: block;
+  transition: 0.3s;
+  border-bottom: 1px solid rgba(255,253,255,0.1);
+}
+
+.sidenav a:hover {
+  background-color: var(--accent-color);
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  left: 25px;
+  font-size: 36px;
+}
+
+/* BLESSING SCREEN */
+#blessing-screen {
+position:fixed;
+width:100%;
+height:100vh;
+background: linear-gradient(rgba(255,253,208,1), rgba(255,253,208,1)),
+url('https://images.unsplash.com/photo-1502220389385-d6ca86e2f694?q=80&w=2070');
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:3000;
+text-align:center;
+padding:20px;
+box-sizing: border-box;
+}
+
+.shubh-symbol {
+font-size:50px;
+margin-bottom:15px;
+color:#D4AF37;
+}
+
+.blessing-text {
+font-size:26px;
+margin-bottom:30px;
+color:#5D4037;
+line-height:1.4;
+}
+
+.btn-enter {
+padding:15px 40px;
+background:#8B5E3C;
+color:white;
+border:none;
+cursor:pointer;
+font-family:'Montserrat',sans-serif;
+font-weight:700;
+border-radius:50px;
+transition:0.3s;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-enter:hover {
+transform:scale(1.05);
+background:#5D4037;
+}
+
+#main-site {
+display:none;
+padding:20px;
+}
+
+footer {
+display:none; 
+background-color: #8B5E3C; 
+color: white; 
+padding: 40px 20px; 
+text-align: center; 
+margin-top: 50px;
+}
+
+header {
+text-align:center;
+padding:40px 0;
+}
+
+.logo {
+width:160px;
+height:auto;
+margin-bottom:15px;
+border-radius:10px;
+}
+
+.category-section {
+margin-bottom:60px;
+padding-top: 20px; 
+}
+
+.category-title {
+border-bottom:4px solid var(--accent-color);
+display:inline-block;
+margin-bottom:20px;
+font-size:24px;
+letter-spacing:1px;
+text-transform: uppercase;
+}
+
+/* SUB-CATEGORY TITLE STYLING */
+.subcategory-title {
+font-size: 18px;
+color: #5D4037;
+margin: 20px 0 15px 0;
+border-left: 4px solid #8B5E3C;
+padding-left: 10px;
+text-transform: capitalize;
+}
+
+.product-grid {
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:25px;
+margin-bottom: 20px;
+}
+
+.product-card {
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(5px);
+padding:15px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.product-card:hover {
+transform:translateY(-8px);
+}
+
+.product-card img {
+width: 100%;
+height: 220px;
+object-fit: contain; 
+background-color: #ffffff; 
+border-radius: 10px;
+margin-bottom: 12px;
+}
+
+.product-name {
+font-size:16px;
+color:var(--text-color);
+}
+
+/* NEW FLIPKART STYLE SEARCH STYLING */
+.search-container {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+  padding: 0 15px;
+  text-align: center;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 15px;
+  right: 15px;
+  background: white;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  z-index: 1500;
+  max-height: 300px;
+  overflow-y: auto;
+  display: none;
+  text-align: left;
+}
+
+.suggestion-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-color);
+  border-bottom: 1px solid #f1f1f1;
+  display: flex;
+  align-items: center;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background-color: #f5efe6;
+  color: var(--accent-color);
+}
+
+.suggestion-item span {
+  margin-left: 10px;
+}
+
+/* Highlight effect for target item */
+@keyframes highlight {
+  0% { transform: scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px var(--accent-color); }
+  100% { transform: scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+}
+.highlight-product {
+  animation: highlight 1.5s ease-in-out;
+  border: 2px solid var(--accent-color);
+}
+</style>
+</head>
+
+<body>
+
+<div id="menuBtn" class="menu-icon" onclick="openNav()">&#9776; Menu</div>
+
+<div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+  <a href="#gifts" onclick="closeNav()">Gifts & Specials</a>
+  <a href="#cosmetics" onclick="closeNav()">Bangles</a>
+  <a href="#general" onclick="closeNav()">General Items</a>
+  <a href="#bathroom" onclick="closeNav()">Bathroom Essentials</a>
+  <a href="#kitchen" onclick="closeNav()">Kitchen Essentials</a>
+  <a href="#toys" onclick="closeNav()">Toys & Kids</a>
+  <a href="#tailoring" onclick="closeNav()">Tailoring Items</a>
+  <a href="#wedding" onclick="closeNav()">Wedding & Decorations</a>
+  <a href="#puja" onclick="closeNav()">Puja Items</a>
+</div>
+
+<div id="blessing-screen">
+<div class="shubh-symbol">✨ 🕉️ ✨</div>
+<div class="blessing-text">
+"May your home be filled with <br>
+Happiness, Health, and Prosperity. <br>
+Welcome to <strong>OMI TRADERS</strong>"
+</div>
+<button class="btn-enter" onclick="showSite()">MOVE FORWARD ➔</button>
+</div>
+
+<div id="main-site">
+<header>
+<div class="search-container">
+  <input type="text" id="productSearch" onkeyup="searchProducts()" placeholder="🔍 Search products (e.g., Bangles, Cup, Toys)..." 
+         style="width: 100%; padding: 12px 20px; font-size: 16px; font-family: 'Montserrat', sans-serif; font-weight: 700; border: 2px solid var(--accent-color); border-radius: 50px; background-color: white; color: var(--text-color); box-shadow: 0 4px 10px rgba(0,0,0,0.05); outline: none;" autocomplete="off">
+  <div id="searchSuggestions" class="search-suggestions"></div>
+</div>
+<img src="https://i.ibb.co/YFH9xWkg/file-000000009d1471fd8985cb806909ac30.png" alt="OMI TRADERS LOGO" class="logo">
+<h1>OMI TRADERS</h1>
+<p style="font-weight:normal;color:#5D4037;">"Welcome to Omi Traders, your ultimate destination for all home and lifestyle needs in Marwahi. We offer a wide range of products including cosmetics, toys, gifts, and home essentials. Whether you are looking for kitchen and bathroom accessories, tailoring materials, wedding items or decorative items to beautify your home, we have it all. Visit us for quality products, seasonal specials, and a delightful shopping experience for the whole family!"</p>
+</header>
+
+<div id="gifts" class="category-section">
+  <h2 class="category-title">GIFTS</h2>
+  
+  <div class="subcategory-title">SCENERY</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-0">
+      <img src="https://i.ibb.co/7trJ90Jj/IMG-20260702-130833.png">
+      <span class="product-name">SCENERY SIZE 9*12</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">SCENERY</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-1">
+      <img src="https://i.ibb.co/GQz6MQWS/file-000000004ae871fbb33c1b3e5420c5c9.png">
+      <span class="product-name">SCENERY SIZE 9*12</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">SCENERY</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-2">
+      <img src="https://i.ibb.co/tMVwNMqF/file-000000000f687209be7f1b4c17320e7c.png">
+      <span class="product-name">SCENERY SIZE 9*12</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">SCENERY</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-3">
+      <img src="https://i.ibb.co/xKSNKs2N/file-00000000a0487209967b6de1d8bc86ad.png">
+      <span class="product-name">SCENERY SIZE 12*12</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">SCENERY</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-4">
+      <img src="https://i.ibb.co/5XWDcz6t/file-000000000d487209afdfaa288cb74bc0.png">
+      <span class="product-name">SCENERY SIZE 12*12</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">SCENERY</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-5">
+      <img src="https://i.ibb.co/350FY8Nz/file-00000000aaa872068d9488a9ce4c5810.png">
+      <span class="product-name">SCENERY SIZE 12*18</span>
+    </div>
+  </div>
+</div>
+
+<div id="cosmetics" class="category-section">
+  <h2 class="category-title">BANGLES</h2>
+  
+  <div class="subcategory-title">LAC BANGLES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-6">
+      <img src="https://i.ibb.co/tTt7tcDv/file-000000007ed4720c814961b58127c5a9.png">
+      <span class="product-name">LACBANGLES</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">KASHMIRI BANGLES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-7">
+      <img src="https://i.ibb.co/7d5f0XBF/586444a6-23b5-41ea-9ebd-1de3c2cf2da6.png">
+      <span class="product-name">KASHMIRI BANGLES GOLDEN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">KASHMIRI BANGLES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-8">
+      <img src="https://i.ibb.co/Df6qMSnG/f5e98763-3a2b-4fa7-a7e7-3f5600c915e8.png">
+      <span class="product-name">KASHMIRI BANGLES GOLDEN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">KASHMIRI BANGLES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-9">
+      <img src="https://i.ibb.co/WvZqzFCW/f8d15d99-c21b-4eff-bbc6-073d8eb9379d.png">
+      <span class="product-name">KASHMIRI BANGLES SILVER</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">KASHMIRI BANGLES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-10">
+      <img src="https://i.ibb.co/ymGzfqWm/IMG-20260522-100302.png">
+      <span class="product-name">KASHMIRI BANGLES</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PEARL BANGLES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-11">
+      <img src="https://i.ibb.co/YBgDrtyf/IMG-20260624-120741.png">
+      <span class="product-name">PEARL BANGLES MULTICOLOUR</span>
+    </div>
+  </div>
+</div>
+
+
+<div id="general" class="category-section">
+  <h2 class="category-title">GENERAL ITEMS</h2>
+  
+  <div class="subcategory-title">HANGER</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-12">
+      <img src="https://i.ibb.co/5W0v517G/file-00000000c44871f894731d99e13351f7.png">
+      <span class="product-name">WALL HANGER 6 HOOK</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">WATER BOTTLE</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-13">
+      <img src="https://i.ibb.co/qYhN3Z2H/IMG-20260519-115953.png">
+      <span class="product-name">CELLO BOTTLE</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">WATER BOTTLE</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-14">
+      <img src="https://i.ibb.co/RpYLtYgX/IMG-20260519-120013.png">
+      <span class="product-name">CELLO BOTTLE</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">WATER BOTTLE</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-15">
+      <img src="https://i.ibb.co/bMQ2ZV2N/IMG-20260519-121622.png">
+      <span class="product-name">CELLO BOTTLE</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-16">
+      <img src="https://i.ibb.co/fV9k6f0g/937944ae-0601-48eb-a7e0-9c1ca0fd988f.png">
+      <span class="product-name">SPRAY BOTTLE</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-17">
+      <img src="https://i.ibb.co/k2mW6JdD/9e1b0660-24b6-4acf-a367-acc8cde6d077.png">
+      <span class="product-name">GEL BOTTLE</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-18">
+      <img src="https://i.ibb.co/W4kyBLRS/file-00000000811c71f88050429d717739d2.png">
+      <span class="product-name">HANDWASH DISPENSER</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-19">
+      <img src="https://i.ibb.co/PvgtLVLY/file-00000000be4872068e95a8478d266c54.png">
+      <span class="product-name">LAUNDARY BASKET</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-20">
+      <img src="https://i.ibb.co/8nXbx9Gt/IMG-20260624-100647.png">
+      <span class="product-name">GARBAGE BAGS</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-21">
+      <img src="https://i.ibb.co/jPtxWCSx/file-00000000d1ec72069c4bbabad007ab74.png">
+      <span class="product-name">DUSTBIN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-22">
+      <img src="https://i.ibb.co/mC4VVTRS/file-000000000c707209bd38312a5773cdec.png">
+      <span class="product-name">STOOL</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-23">
+      <img src="https://i.ibb.co/n873dMxw/file-000000009874720891ec0fa72beadce9.png">
+      <span class="product-name">STOOL</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-24">
+      <img src="https://i.ibb.co/wrN6ks9x/file-000000005a747208982e8c3596127a33.png">
+      <span class="product-name">STOOL</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-25">
+      <img src="https://i.ibb.co/9Hh5bF1b/file-00000000fac8720883fde2baa7a5a092.png">
+      <span class="product-name">STOOL</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-26">
+      <img src="https://i.ibb.co/xK2qFnbb/file-00000000fc0c71fa8ea5d1f1afebe456.png">
+      <span class="product-name">STOOL</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-27">
+      <img src="https://i.ibb.co/8Ly4wmhm/file-00000000907872078fa2cbcfaccf20c6.png">
+      <span class="product-name">STORAGE BOX</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-28">
+      <img src="https://i.ibb.co/mrX9wxsr/file-0000000071807206b87bf3a2a02910b0.png">
+      <span class="product-name">BANGLE BOX</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-29">
+      <img src="https://i.ibb.co/Nnf7FL6Q/file-0000000074ac7207b2ad77889a4c1829.png">
+      <span class="product-name">STORAGE BOX</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-30">
+      <img src="https://i.ibb.co/bgQcV5rx/file-0000000040cc7209840064c799ed0c8e.png">
+      <span class="product-name">STORAGE BOX</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-31">
+      <img src="https://i.ibb.co/dwCw4VzV/file-0000000051ec7206a5572b5dd96012af.png">
+      <span class="product-name">GLASS STORAGE JAR</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-32">
+      <img src="https://i.ibb.co/Kx75VsCY/file-00000000dd38722fab5e9fbf1385556e.png">
+      <span class="product-name">PLASTIC FLOWER POT</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-33">
+      <img src="https://i.ibb.co/jvrrPC8R/file-00000000ab947209979656ac36fb66c8.png">
+      <span class="product-name">STORAGE BAGS</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">PLASTIC</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-34">
+      <img src="https://i.ibb.co/rGFMrGfZ/file-00000000b47c7207a47b11c3744022e0.png">
+      <span class="product-name">PVC TABLE COVER</span>
+    </div>
+  </div>
+</div>
+
+
+<div id="bathroom" class="category-section">
+  <h2 class="category-title">BATHROOM ESSENTIALS</h2>
+  
+  <div class="subcategory-title">CLEANING AND BODY SCRUBBERS</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-35">
+      <img src="https://i.ibb.co/bjGYX5nZ/file-000000001aa471fd95d9b260fbeff93f.png">
+      <span class="product-name">LOOFAH BACK</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">CLEANING AND BODY SCRUBBERS</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-36">
+      <img src="https://i.ibb.co/qMqkhsTP/IMG-20260602-213743.png">
+      <span class="product-name">LOOFAH</span>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="kitchen" class="category-section">
+  <h2 class="category-title">KITCHEN ESSENTIALS</h2>
+
+ <div class="subcategory-title">BRUSH</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-37">
+      <img src="https://i.ibb.co/0knG4z1/file-00000000dbf072088d1663e84ad2a9e3.png">
+      <span class="product-name">BOTTLE BRUSH</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">SCRUBS PADS</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-38">
+      <img src="https://i.ibb.co/5g7wLWF2/file-000000002b60720688a1a3fbe8f0e577.png">
+      <span class="product-name">SCRUBS PADS</span>
+    </div>
+  </div>
+</div>
+
+<div id="toys" class="category-section">
+  <h2 class="category-title">TOYS & KIDS</h2>
+  
+  <div class="subcategory-title">Fun Toys</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-39">
+      <img src="https://i.ibb.co/4wVMcVtG/1778832805404.png">
+      <span class="product-name">KIDS TOYS</span>
+    </div>
+  </div>
+</div>
+
+<div id="tailoring" class="category-section">
+  <h2 class="category-title">TAILORING ITEMS</h2>
+  
+  <div class="subcategory-title">Latkan & Tassels</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-40">
+      <img src="https://i.ibb.co/7xMdpRzX/34ffe735-b8e8-4a3c-b24f-d0418f9d4f72.png">
+      <span class="product-name">DESIGNER BLOUSE LATKAN</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">Latkan & Tassels</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-41">
+      <img src="https://i.ibb.co/sdTRhrmy/83eb942f-f56a-4607-9bfd-fa7a98b4ea6e.png">
+      <span class="product-name">DESIGNER BLOUSE LATKAN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">Latkan & Tassels</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-42">
+      <img src="https://i.ibb.co/4wcwk3vF/da68a986-739c-4788-a77e-47261f33607a.png">
+      <span class="product-name">DESIGNER BLOUSE LATKAN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">LACES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-43">
+      <img src="https://i.ibb.co/LdYRKRvW/file-000000004d68720b972690f196671c06.png">
+      <span class="product-name">DESIGNER BLOUSE LACE</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">Latkan & Tassels</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-44">
+      <img src="https://i.ibb.co/QgDsWjH/f27d9b94-4fdc-41dc-8b74-20fce4a761b4.png">
+      <span class="product-name">DESIGNER BLOUSE LATKAN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">Latkan & Tassels</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-45">
+      <img src="https://i.ibb.co/FbJGkHp2/IMG-20260523-150240.png">
+      <span class="product-name">DESIGNER BLOUSE LATKAN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">Latkan & Tassels</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-46">
+      <img src="https://i.ibb.co/DgQp2h2H/IMG-20260524-094238.png">
+      <span class="product-name">DESIGNER BLOUSE LATKAN</span>
+    </div>
+  </div>
+
+<div class="subcategory-title">LACES</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-47">
+      <img src="https://i.ibb.co/9k88w1rV/file-0000000049d8720bbadb3cfe0b88795c.png">
+      <span class="product-name">DESIGNER BLOUSE LACE</span>
+    </div>
+  </div>
+
+  <div class="subcategory-title">Threads & Needles</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-48">
+      <img src="https://i.ibb.co/G403ncVD/1778833032753.png">
+      <span class="product-name">MOON THREAD</span>
+    </div>
+  </div>
+</div>
+
+<div id="wedding" class="category-section">
+  <h2 class="category-title">WEDDING & DECORATIONS</h2>
+  
+  <div class="subcategory-title">HALDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-49">
+      <img src="https://i.ibb.co/9QJMhJD/file-0000000054dc72068258c00485ab995f.png">
+      <span class="product-name">HALDI TRAY</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">HALDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-50">
+      <img src="https://i.ibb.co/PGS45zXX/file-00000000db587206ac0bb7364625b42e.png">
+      <span class="product-name">HALDI TRAY</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">MEHANDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-51">
+      <img src="https://i.ibb.co/sLhxZTV/file-0000000096a87206a5866bd8d8011fbc.png">
+      <span class="product-name">MEHANDI TRAY</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">MEHANDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-52">
+      <img src="https://i.ibb.co/fVkkN40w/file-00000000f7f47209bd3a2868d63bc5f6.png">
+      <span class="product-name">MEHANDI TRAY</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">HALDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-53">
+      <img src="https://i.ibb.co/5xSZbcQD/file-0000000012f07208a4a0f8134e2685ea.png">
+      <span class="product-name">HALDI DECORATION</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">HALDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-54">
+      <img src="https://i.ibb.co/5WLq66TX/file-00000000bb8c7208bd0957c8ee0874c4.png">
+      <span class="product-name">HALDI DECORATION</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">MEHANDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-55">
+      <img src="https://i.ibb.co/svNCwLZp/file-00000000d2bc7208bad4bfed359ecf67.png">
+      <span class="product-name">MEHANDI DECORATION</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">MEHANDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-56">
+      <img src="https://i.ibb.co/TBvn1kwL/file-000000002fe07208ad7d5da543fc3832-1.png">
+      <span class="product-name">MEHANDI DECORATION</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">MEHANDI</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-57">
+      <img src="https://i.ibb.co/8nsvK8Tq/file-0000000080f07208b9459f10b2748945.png">
+      <span class="product-name">MEHANDI DECORATION</span>
+    </div>
+  </div>
+
+ <div class="subcategory-title">DECORATIONS</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-58">
+      <img src="https://i.ibb.co/Kx3S1Qqr/file-00000000b9287208bc7de909d1487640.png">
+      <span class="product-name">FOIL CURTAINS</span>
+    </div>
+  </div>
+</div>
+
+<div id="puja" class="category-section">
+  <h2 class="category-title">PUJA ITEMS</h2>
+  
+  <div class="subcategory-title">Sringar & Vrat Sets</div>
+  <div class="product-grid">
+    <div class="product-card" id="prod-59">
+      <img src="https://i.ibb.co/67fLkfsr/1778832998713.png">
+      <span class="product-name">SRINGAR SET</span>
+    </div>
+  </div>
+</div>
+
+</div> 
+
+<footer>
+    <div style="max-width: 800px; margin: 0 auto;">
+        <h2>OMI TRADERS</h2>
+        <p style="font-weight: normal; margin-bottom: 20px;">Marwahi,GPM,Chattisgarh</p> 
+        <div style="margin-bottom: 20px;">
+            <p><strong>Contact Us:</strong></p>
+            <p style="font-weight: normal;">📲Insta- omi.traders</p>
+        </div>
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+        <p style="font-size: 14px; font-weight: normal; opacity: 0.8;">
+            © 2026 OMI TRADERS. All Rights Reserved. <br>
+            Managed by Omi Traders Team.
+        </p>
+    </div>
+</footer>
+
+<script>
+function openNav() {
+  document.getElementById("mySidenav").style.width = "250px";
+}
+
+function closeNav() {
+  document.getElementById("mySidenav").style.width = "0";
+}
+
+function showSite(){
+    document.getElementById('blessing-screen').style.display='none';
+    document.getElementById('main-site').style.display='block';
+    document.getElementById('menuBtn').style.display='block';
+    document.querySelector('footer').style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+// NEW SUGGESTION-BASED SEARCH FUNCTION
+function searchProducts() {
+  let input = document.getElementById('productSearch').value.toLowerCase();
+  let suggestionsBox = document.getElementById('searchSuggestions');
+  let productCards = document.getElementsByClassName('product-card');
+  let categories = document.getElementsByClassName('category-section');
+
+  // Suggestions clear karein agar input empty hai
+  if (input.trim() === "") {
+    suggestionsBox.innerHTML = "";
+    suggestionsBox.style.display = "none";
+    
+    // Sabhi products wapas show karein
+    for(let i=0; i<productCards.length; i++) productCards[i].style.display = "";
+    for(let j=0; j<categories.length; j++) categories[j].style.display = "";
+    return;
+  }
+
+  suggestionsBox.innerHTML = "";
+  let matchCount = 0;
+
+  for (let i = 0; i < productCards.length; i++) {
+    let productName = productCards[i].getElementsByClassName('product-name')[0].innerText;
+    let productImg = productCards[i].getElementsByTagName('img')[0].src;
+
+    if (productName.toLowerCase().includes(input)) {
+      matchCount++;
+      // Suggestion item design banana (with small thumbnail image)
+      let div = document.createElement('div');
+      div.className = "suggestion-item";
+      div.innerHTML = `<img src="${productImg}" style="width:30px; height:30px; object-fit:contain; border-radius:4px;"> <span>${productName}</span>`;
+      
+      // Click event: Jab user click karega toh direct product par scroll hoga
+      div.onclick = function() {
+        // Search bar me wo naam set karein
+        document.getElementById('productSearch').value = productName;
+        suggestionsBox.style.display = "none";
+        
+        // Target card tak smooth scroll karein
+        let targetCard = document.getElementById('prod-' + i);
+        
+        // Pehle grid ko filter kar dein taki baki chup jayein aur target dikhe
+        filterGrid(productName.toLowerCase());
+        
+        setTimeout(() => {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          // Highlight flash effect dena
+          targetCard.classList.add('highlight-product');
+          setTimeout(() => { targetCard.classList.remove('highlight-product'); }, 2000);
+        }, 100);
+      };
+      suggestionsBox.appendChild(div);
+    }
+  }
+
+  if (matchCount > 0) {
+    suggestionsBox.style.display = "block";
+  } else {
+    suggestionsBox.style.display = "none";
+  }
+}
+
+// helper function to filter based on final selection
+function filterGrid(filterText) {
+  let productCards = document.getElementsByClassName('product-card');
+  let categories = document.getElementsByClassName('category-section');
+
+  for (let i = 0; i < productCards.length; i++) {
+    let productName = productCards[i].getElementsByClassName('product-name')[0].innerText.toLowerCase();
+    if (productName.includes(filterText)) {
+      productCards[i].style.display = "";
+    } else {
+      productCards[i].style.display = "none";
+    }
+  }
+
+  for (let j = 0; j < categories.length; j++) {
+    let cardsInCat = categories[j].getElementsByClassName('product-card');
+    let hasVisibleProduct = false;
+    for (let k = 0; k < cardsInCat.length; k++) {
+      if (cardsInCat[k].style.display !== "none") {
+        hasVisibleProduct = true;
+        break;
+      }
+    }
+    categories[j].style.display = hasVisibleProduct ? "" : "none";
+  }
+}
+
+// Dropdown ko hide karna jab user bahar click kare
+document.addEventListener('click', function(e) {
+  if (e.target.id !== 'productSearch') {
+    document.getElementById('searchSuggestions').style.display = "none";
+  }
+});
+</script>
+
+</body>
+</html>
